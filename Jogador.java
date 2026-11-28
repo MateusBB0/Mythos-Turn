@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.*;
 public abstract class Jogador{
     protected String nome;
     protected int HP; //pontos de vida
@@ -10,6 +10,8 @@ public abstract class Jogador{
     protected String fraqueza;
     protected boolean defender = false; //defesa desativada
 
+    Random random = new Random();
+
     // Não tem como colocar ArrayList como parâmetro
     public Jogador(String nome, int HP, int PE, int agilidade, int idPersonagem, String fraqueza){
         this.nome = nome;
@@ -17,7 +19,7 @@ public abstract class Jogador{
         this.PE = PE;
         this.ataques = new ArrayList<>();
         this.inventario = new ArrayList<>();
-        this.agilidade = agilidade;
+        setAgilidade(agilidade);
         this.idPersonagem = idPersonagem;
         this.fraqueza = fraqueza;
     }
@@ -29,6 +31,16 @@ public abstract class Jogador{
 
     public int getHP() {
         return HP;
+    }
+
+    public void setAgilidade(int agilidade){
+        if (agilidade >= 1 && agilidade <=100) {
+            this.agilidade = agilidade;
+        }
+    }   
+
+    public int getAgilidade(){
+        return agilidade;
     }
 
     public void setPersonagem(int idPersonagem){
@@ -48,107 +60,114 @@ public abstract class Jogador{
 
     public void aplicarEstrategia(Jogador oponente,int valor, int id){
 
-        if((valor >= 1 && valor <= 3) && oponente.Esquivar(oponente) == true){
-            System.out.println(oponente.nome + "esquiva!");
+        if((valor >= 1 && valor <= 3) && oponente.Esquivar(this) == true){
+            System.out.println(oponente.nome + "Esquiva!");
             return;
+        }else{
+            System.out.println(this.nome +" sofreu o golpe!");
         }
 
         this.turno_extra = false;
 
         Habilidade atacar = this.ataques.get(id);
         switch (valor) {
-                    // Ataque básico
-                    case 1:
-                        if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() == 0){
-                            if(oponente.defender == true){
-                                oponente.HP -= (int) (0.3*atacar.getDano());    
-                            }
-                            else{
-                                oponente.HP -= atacar.getDano();    
-                            }
-                            
-                            // Se o golpe é igual a fraqueza do adversário, terá turno extra
-                            if(atacar.getElemento().equals(oponente.fraqueza)){
-                                this.turno_extra = true;
-                                System.out.println("Inimigo atordoado!");
-                            }
-                        }
-                        break;
-                    // Ataques elementais
-                    case 2:
-                        if(!atacar.getElemento().equals("Físico") && atacar.getGasta_PE() > 0){
-                            if(oponente.defender == true){
-                                oponente.HP -= (int) (0.3*atacar.getDano());      
-                                this.PE -= atacar.getGasta_PE();  
-                            }
-                            else{
-                                oponente.HP -= atacar.getDano(); 
-                                this.PE -= atacar.getGasta_PE(); 
-                            }
+            // Ataque básico
+            case 1:
+                if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() == 0){
+                    if(oponente.defender == true){
+                        oponente.HP -= (int) (0.3*atacar.getDano());    
+                    }
+                    else{
+                        oponente.HP -= atacar.getDano();    
+                    }
+                    
+                    // Se o golpe é igual a fraqueza do adversário, terá turno extra
+                    if(atacar.getElemento().equals(oponente.fraqueza)){
+                        this.turno_extra = true;
+                        System.out.println("Inimigo atordoado!");
+                    }
+                }
+                break;
 
-                            // Se o golpe é igual a fraqueza do adversário, terá turno extra
-                            if(atacar.getElemento().equals(oponente.fraqueza)){
-                                this.turno_extra = true;
-                                System.out.println("Inimigo atordoado!");
-                            }
-                        }
-                        break;
-                    // Ataques físicos especiais
-                    case 3:
-                        if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() > 0){
-                            if(oponente.defender == true){
-                                oponente.HP -= (int) (0.3*atacar.getDano());  
-                                this.HP -= atacar.getGasta_HP();  
-                            }
-                            else{
-                                oponente.HP -= atacar.getDano(); 
-                                this.HP -= atacar.getGasta_HP(); 
-                            }
-                            // Se o golpe é igual a fraqueza do adversário, terá turno extra
-                            if(atacar.getElemento().equals(oponente.fraqueza)){
-                                this.turno_extra = true;
-                                System.out.println("Inimigo atordoado!");
-                            }
-                        }
-                        break;
-                    // Defender
-                    case 4:
-                        this.defesa();
-                        break;
-                    // Inventário
-                    case 5:
-                        if (inventario.isEmpty()) {
-                            System.out.println("Não há itens utilizáveis!");
-                            break;
-                        }
+            // Ataques elementais
+            case 2:
+                if(!atacar.getElemento().equals("Físico") && atacar.getGasta_PE() > 0){
+                    if(oponente.defender == true){
+                        oponente.HP -= (int) (0.3*atacar.getDano());      
+                        this.PE -= atacar.getGasta_PE();  
+                    }
+                    else{
+                        oponente.HP -= atacar.getDano(); 
+                        this.PE -= atacar.getGasta_PE(); 
+                    }
 
-                        Itens_inventario usado = this.inventario.get(id);
-                        HP += usado.getRecuperar_hp();
-                        PE += usado.getRecuperar_pe();
-                        usado.getQuantidade();
-                        
+                    // Se o golpe é igual a fraqueza do adversário, terá turno extra
+                    if(atacar.getElemento().equals(oponente.fraqueza)){
+                        this.turno_extra = true;
+                        System.out.println("Inimigo atordoado!");
+                    }
+                }
+                break;
 
-                        if(usado.getQuantidade() <= 0){
-                            this.inventario.remove(id);
-                            System.out.println(usado.getNome()+" acabou!");
-                        }
-                        break;
+            // Ataques físicos especiais
+            case 3:
+                if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() > 0){
+                    if(oponente.defender == true){
+                        oponente.HP -= (int) (0.3*atacar.getDano());  
+                        this.HP -= atacar.getGasta_HP();  
+                    }
+                    else{
+                        oponente.HP -= atacar.getDano(); 
+                        this.HP -= atacar.getGasta_HP(); 
+                    }
+                    // Se o golpe é igual a fraqueza do adversário, terá turno extra
+                    if(atacar.getElemento().equals(oponente.fraqueza)){
+                        this.turno_extra = true;
+                        System.out.println("Inimigo atordoado!");
+                    }
+                }
+                break;
+
+            // Defender
+            case 4:
+                this.defesa();
+                break;
+                
+            // Inventário
+            case 5:
+                if (inventario.isEmpty()) {
+                    System.out.println("Não há itens utilizáveis!");
+                    break;
+                }
+
+                Itens_inventario usado = this.inventario.get(id);
+                HP += usado.getRecuperar_hp();
+                PE += usado.getRecuperar_pe();
+                usado.getQuantidade();
+                
+
+                if(usado.getQuantidade() <= 0){
+                    this.inventario.remove(id);
+                    System.out.println(usado.getNome()+" acabou!");
+                }
+                break;
         }
     }
 
-    // Esquivar(%) = Chance Base(10%) + (agilidade defensor - agilidade do atacante) * 2
+    // Esquivar(%) = Chance Base(10%) + (agilidade defensor)
     public boolean Esquivar(Jogador oponente){
-        int diferenca = this.agilidade - oponente.agilidade;
-        int chance_de_esquivar = 10 + (diferenca*2);
-        if(chance_de_esquivar < 5){
-            chance_de_esquivar = 5;
+        int agilidade_defensor = getAgilidade();
+        int chance_de_esquivar = 10 + agilidade_defensor;
+        if(chance_de_esquivar < 10){
+            chance_de_esquivar = 10;
         }
-        else if(chance_de_esquivar > 50){
-            chance_de_esquivar = 50;
+        else if(chance_de_esquivar > 65){
+            chance_de_esquivar = 65;
         }
-        int dado = Jogo.criarNumeroAleatorio();
-        return dado <= chance_de_esquivar;
+        int dado = random.nextInt(1, 100); // Pega um número entre 1 e 100
+        return dado <= chance_de_esquivar; // Se for true, esquivou, se for false, levou um golpe
     }
+
     public abstract void mudanca(); // mudar as regras de acordo com o personagem
     public abstract void descricao(); // História do personagem
     

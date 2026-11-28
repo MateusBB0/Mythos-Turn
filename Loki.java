@@ -1,3 +1,6 @@
+
+import java.util.*;
+
 final class Loki extends Jogador{
 
     public boolean esquivou = false;
@@ -24,25 +27,26 @@ final class Loki extends Jogador{
         System.out.println("Passo Trapaceiro Ativada! \n (Aumenta a probabilidade de esquivar e, quando desvia, drena 15HP do inimigo)");
     }
 
-    
+    Random random = new Random();
 
     @Override
+    // Mudança em esquivar: Loki terá um bônus de 15%!
     public boolean Esquivar(Jogador oponente) {
-        int diferenca = this.agilidade - oponente.agilidade;
-        int chance_de_esquivar = 10 + (diferenca*2);
+        int agilidade_defensor = getAgilidade();
+        int chance_de_esquivar = 10 + agilidade_defensor + 15;
         if(chance_de_esquivar < 10){
             chance_de_esquivar = 10;
         }
-        else if(chance_de_esquivar > 65){
-            chance_de_esquivar = 65;
+        else if(chance_de_esquivar > 70){
+            chance_de_esquivar = 70;
         }
-        int dado = Jogo.criarNumeroAleatorio();
+        int dado = random.nextInt(1, 100);
 
         boolean esquivou = dado <= chance_de_esquivar;
         if (esquivou) {
             // Passiva: drenar 15 HP do oponente
             oponente.HP -= 15;
-            HP += 15;
+            this.HP += 15;
             System.out.println("Drenou 15HP do inimigo");
         }
         return esquivou;

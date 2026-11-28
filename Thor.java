@@ -1,4 +1,4 @@
-public class Thor extends Jogador{
+final class Thor extends Jogador{
     public boolean sobrecarga = false;
     public Thor(){
         super("Thor", 500, 70, 10, 1, "Fogo");

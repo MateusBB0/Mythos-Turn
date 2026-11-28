@@ -1,4 +1,4 @@
-public class Melquisedeque extends Jogador{
+final class Melquisedeque extends Jogador{
     public boolean escudo = false;
     public Melquisedeque(){
         super("Melquisedeque", 800, 75, 15, 1, "Trevas");

@@ -1,7 +1,7 @@
-import java.util.ArrayList;
+import java.util.*;
 public class Main {
     public static void main(String[] args) {
-        MythosTurn jogo = new MythosTurn();
+        Turnos jogo = new Turnos();
 
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
         Jogador jogador1 = jogadores.get(0);
