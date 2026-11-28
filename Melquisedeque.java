@@ -15,6 +15,7 @@ final class Melquisedeque extends Jogador{
     @Override 
     public void descricao(){
         System.out.println("O antigo Rei de Salém e sacerdote supremo citado nas tradições bíblicas, retratado como um guerreiro sábio de aura celestial justo. Possui atributos equilibrados e domínio sobre habilidades de Luz suporte, tendo fraqueza contra ataques de Trevas. ");
+        caracteristicas();
     }
 
     // Muda a regra de defesa
@@ -24,10 +25,24 @@ final class Melquisedeque extends Jogador{
         System.out.println("Égide de Salém Ativada! \n (30% a menos de dano e 30% refletem no inimigo)");
     }
 
+    @Override
+    public void receberDano(int dano, Jogador oponente){
+        if (escudo == true) {
+            this.HP -= (int) (dano* 0.5); // defender 50% do ataque
+            oponente.HP -= (int) (dano * 0.3); // refletir 30%
+
+            System.out.println("Pasiva 'Égide de Salém' ativada! Defende 50% do ataque e reflete 30%");
+            escudo = false;
+        }else{
+            super.receberDano(dano, oponente);
+        }
+                
+    }
+
     @Override 
     public void aplicarEstrategia(Jogador oponente,int valor, int id) {
         super.aplicarEstrategia(oponente, valor, id);
-        Habilidade hab_oponente = this.ataques.get(id);
+        // Habilidade hab_oponente = this.ataques.get(id);
 
         // Quando a persona ativa se Defende, ativa a passiva "Égide de Salém", 
         if(valor >= 1 && valor <= 3){
@@ -36,12 +51,8 @@ final class Melquisedeque extends Jogador{
         }
         if(valor == 4){
             mudanca();
-            if (escudo == true) {
-                this.HP -= (int) (oponente.hab_oponente.getDano()* 0.7);
-                this.PE -= (int) (oponente.hab_oponente.getDano()* 0.3);
-                turno_extra = false;
-                // Não vai ter turno extra!
-            }
+            turno_extra = false;
+            // Não vai ter turno extra!
         }
     }
 }

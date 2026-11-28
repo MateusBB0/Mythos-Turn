@@ -2,7 +2,6 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
-
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
         Jogador jogador1 = jogadores.get(0);
         Jogador jogador2 = jogadores.get(1);
@@ -14,34 +13,36 @@ public class Main {
 
         while (!jogo.jogoAcabou() && turno < maxTurnos) {
             Jogador jogadorAtual;
+            Jogador oponente;
 
             if (turno % 2 == 0) {
                 jogadorAtual = jogador1;
+                oponente = jogador2;
+
             } else {
                 jogadorAtual = jogador2;
+                oponente = jogador1;
             }
 
             System.out.println("--- Turno " + (turno + 1) + " | " + jogadorAtual.nome + " ---");
-            System.out.println("HP: " + jogadorAtual.getHP() + " | PE: " + jogadorAtual.PE);
-            System.out.println("HP do oponente: " + (jogadorAtual == jogador1 ? jogador2.getHP() : jogador1.getHP()));
+            // System.out.println("HP: " + jogadorAtual.getHP() + " | PE: " + jogadorAtual.PE);
+            jogadorAtual.status();
+            oponente.status();
+
+            // System.out.println("HP do oponente: " + (jogadorAtual == jogador1 ? jogador2.getHP() : jogador1.getHP()));
             System.out.println();
 
-            jogo.jogarTurno(jogadorAtual);
+            jogo.jogarTurno(jogadorAtual, oponente);
 
             if (jogadorAtual.turno_extra) {
                 System.out.println("[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!");
-                jogo.jogarTurno(jogadorAtual);
+                jogo.jogarTurno(jogadorAtual, oponente);
             }
 
             turno++;
         }
 
-        System.out.println("=== FIM DE JOGO ===");
-        if (jogador1.getHP() <= 0) {
-            System.out.println(jogador2.nome + " venceu por nocaute!");
-        } else if (jogador2.getHP() <= 0) {
-            System.out.println(jogador1.nome + " venceu por nocaute!");
-        } else {
+        if(turno >= maxTurnos && jogador1.getHP() > 0 && jogador2.getHP() > 0){
             if (jogador1.getHP() > jogador2.getHP()) {
                 System.out.println("Limite de turnos atingido! " + jogador1.nome + " venceu com mais HP!");
             } else if (jogador2.getHP() > jogador1.getHP()) {
@@ -50,8 +51,10 @@ public class Main {
                 System.out.println("Empate!");
             }
         }
+
+        }
     }
-}
+
 /* 
 import java.util.Scanner;
 public class Main {

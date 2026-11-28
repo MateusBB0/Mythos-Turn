@@ -24,6 +24,11 @@ public abstract class Jogador{
         this.fraqueza = fraqueza;
     }
 
+    // Resolver o bug da passiva do Melquisedeque
+    public void receberDano(int dano, Jogador oponente){
+        HP -= dano;
+    }
+
     public void defesa(){
         this.defender = true;
         System.out.println("Defesa ativada!");
@@ -61,11 +66,11 @@ public abstract class Jogador{
     public void aplicarEstrategia(Jogador oponente,int valor, int id){
 
         if((valor >= 1 && valor <= 3) && oponente.Esquivar(this) == true){
-            System.out.println(oponente.nome + "Esquiva!");
+            System.out.println(oponente.nome + " Esquiva!");
             return;
-        }else{
-            System.out.println(this.nome +" sofreu o golpe!");
-        }
+         }// elseif(){
+        //     System.out.println(oponente.nome +" sofreu o golpe!");
+        // }
 
         this.turno_extra = false;
 
@@ -154,6 +159,28 @@ public abstract class Jogador{
         }
     }
 
+    public void status(){
+        System.out.println("===============");
+        System.out.println(nome);
+        System.out.println(getHP() + " de HP");
+        System.out.println(PE + " de PE");
+        if(!inventario.isEmpty()){
+            System.out.println("Itens:");
+            for (Itens_inventario item : this.inventario) {
+                System.out.println(item.nome + " x"+item.getQuantidade());
+                if(item.recuperar_hp > 0){
+                    System.out.println(" Recupera " + item.getRecuperar_hp() + " pts de HP");
+                }
+                else if(item.recuperar_pe > 0){
+                    System.out.println(" Recupera " + item.getRecuperar_pe() + " pts de PE");
+                }
+            }
+        }else{
+            System.out.println("Nenhum item");
+        }
+        System.out.println("===============\n");
+    }
+
     // Esquivar(%) = Chance Base(10%) + (agilidade defensor)
     public boolean Esquivar(Jogador oponente){
         int agilidade_defensor = getAgilidade();
@@ -170,5 +197,35 @@ public abstract class Jogador{
 
     public abstract void mudanca(); // mudar as regras de acordo com o personagem
     public abstract void descricao(); // História do personagem
+
+    protected void caracteristicas(){
+         System.out.println("Fraqueza: " + this.fraqueza);
+        System.out.println("Habilidades: ");
+        for(Habilidade golpes : ataques){
+            if(!golpes.getElemento().equals("Físico")){
+                System.out.println("Ataques Elementais: ");
+                System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_PE());
+            }else{
+                System.out.println("Ataques Físicos Especiais: ");
+                System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_PE());
+            }
+        }
+
+        System.out.println("Inventário: ");
+        if(!inventario.isEmpty()){
+            System.out.println("Itens:");
+            for (Itens_inventario item : this.inventario) {
+                System.out.println(item.nome + " x"+item.getQuantidade());
+                if(item.recuperar_hp > 0){
+                    System.out.println(" Recupera " + item.getRecuperar_hp() + " pts de HP");
+                }
+                else if(item.recuperar_pe > 0){
+                    System.out.println(" Recupera " + item.getRecuperar_pe() + " pts de PE");
+                }
+            }
+        }else{
+            System.out.println("Nenhum item");
+        }
+    }
     
 }

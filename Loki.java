@@ -25,6 +25,7 @@ final class Loki extends Jogador{
     @Override 
     public void mudanca(){
         System.out.println("Passo Trapaceiro Ativada! \n (Aumenta a probabilidade de esquivar e, quando desvia, drena 15HP do inimigo)");
+        caracteristicas();
     }
 
     Random random = new Random();
