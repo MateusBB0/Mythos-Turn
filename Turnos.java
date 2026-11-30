@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Turnos implements Jogo{
@@ -19,6 +20,22 @@ public class Turnos implements Jogo{
         this.tec = new Scanner(System.in);
     }
 
+    public boolean MudarPersonagem(int valor){
+        try {
+            System.out.println("Tem certeza da sua escolha? Digite 0 para não ou 1 para sim");
+            int op2 = tec.nextInt();
+            if(op2 == 1){
+                return true;
+            }
+            else if(op2 == 0){
+                return false;
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Erro, escreva somente números!");
+            // tec.nextInt();
+        } 
+        return false;
+    }
     
     @Override 
     public ArrayList<Jogador> iniciarJogo(){
@@ -31,14 +48,15 @@ public class Turnos implements Jogo{
         System.out.println("Digite 1: Thor");
         System.out.println("Digite 2: Melquisedeque");    
         System.out.println("Digite 3: Loki");
-        System.out.println("Digite 0: Voltar");
+        System.out.println("Digite 0: Fechar jogo");
+
 
         while (jogador1 == null){
-            
             int opcao1 = tec.nextInt();
+
             switch (opcao1) {
                 case 1:
-                    jogador1 = new Thor();
+                        jogador1 = new Thor();
                     break;
                 case 2:
                     jogador1 = new Melquisedeque();
@@ -89,7 +107,8 @@ public class Turnos implements Jogo{
     @Override 
     public void jogarTurno(Jogador jogador1, Jogador oponente){
         // Usei a lógica do Gemini para testes
-
+    
+    try {
         do {
             jogador1.defender = false; // Reseta a defesa da rodada anterior
             System.out.println("\nVez de " + jogador1.nome + ":");
@@ -117,7 +136,10 @@ public class Turnos implements Jogo{
 
             jogador1.aplicarEstrategia(oponente, valor, id);
 
-        } while (jogador1.turno_extra && oponente.getHP() > 0);
+        } while (jogador1.turno_extra && oponente.getHP() > 0); 
+    } catch (IndexOutOfBoundsException e) {
+            System.out.println("Valor inválido");
+        }   
     }
 
     @Override 

@@ -45,6 +45,7 @@ final class Loki extends Jogador{
 
         boolean esquivou = dado <= chance_de_esquivar;
         if (esquivou) {
+            mudanca();
             // Passiva: drenar 15 HP do oponente
             oponente.HP -= 15;
             this.HP += 15;

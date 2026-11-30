@@ -25,7 +25,7 @@ public abstract class Jogador{
     }
 
     // Resolver o bug da passiva do Melquisedeque
-    public void receberDano(int dano, Jogador oponente){
+    public void receberDano(int dano){
         HP -= dano;
     }
 
@@ -64,6 +64,7 @@ public abstract class Jogador{
     public boolean turno_extra;
 
     public void aplicarEstrategia(Jogador oponente,int valor, int id){
+        this.turno_extra = false;
 
         if((valor >= 1 && valor <= 3) && oponente.Esquivar(this) == true){
             System.out.println(oponente.nome + " Esquiva!");
@@ -71,8 +72,6 @@ public abstract class Jogador{
          }// elseif(){
         //     System.out.println(oponente.nome +" sofreu o golpe!");
         // }
-
-        this.turno_extra = false;
 
         Habilidade atacar = this.ataques.get(id);
         switch (valor) {
@@ -191,7 +190,7 @@ public abstract class Jogador{
         else if(chance_de_esquivar > 65){
             chance_de_esquivar = 65;
         }
-        int dado = random.nextInt(1, 100); // Pega um número entre 1 e 100
+        int dado = random.nextInt(1, 101); // Pega um número entre 1 e 100
         return dado <= chance_de_esquivar; // Se for true, esquivou, se for false, levou um golpe
     }
 
@@ -207,7 +206,7 @@ public abstract class Jogador{
                 System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_PE());
             }else{
                 System.out.println("Ataques Físicos Especiais: ");
-                System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_PE());
+                System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_HP());
             }
         }
 

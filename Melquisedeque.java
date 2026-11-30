@@ -1,7 +1,7 @@
 final class Melquisedeque extends Jogador{
     public boolean escudo = false;
     public Melquisedeque(){
-        super("Melquisedeque", 800, 75, 15, 1, "Trevas");
+        super("Melquisedeque", 400, 75, 15, 1, "Trevas");
         this.ataques.add(new Habilidade("Golpe básico", 10, "Físico",0, 0));
         this.ataques.add(new Habilidade("Luz divina", 45, "Luz", 0, 7));
         this.ataques.add(new Habilidade("Mão de Deus", 80, "Físico",50, 0));
@@ -22,10 +22,10 @@ final class Melquisedeque extends Jogador{
     @Override 
     public void mudanca(){
         this.escudo = true;
+        this.defender = false;
         System.out.println("Égide de Salém Ativada! \n (30% a menos de dano e 30% refletem no inimigo)");
     }
 
-    @Override
     public void receberDano(int dano, Jogador oponente){
         if (escudo == true) {
             this.HP -= (int) (dano* 0.5); // defender 50% do ataque
@@ -34,15 +34,15 @@ final class Melquisedeque extends Jogador{
             System.out.println("Pasiva 'Égide de Salém' ativada! Defende 50% do ataque e reflete 30%");
             escudo = false;
         }else{
-            super.receberDano(dano, oponente);
+            super.receberDano(dano);
         }
                 
     }
 
     @Override 
     public void aplicarEstrategia(Jogador oponente,int valor, int id) {
+        turno_extra = false; // Não vai ter turno extra!
         super.aplicarEstrategia(oponente, valor, id);
-        // Habilidade hab_oponente = this.ataques.get(id);
 
         // Quando a persona ativa se Defende, ativa a passiva "Égide de Salém", 
         if(valor >= 1 && valor <= 3){
@@ -51,8 +51,8 @@ final class Melquisedeque extends Jogador{
         }
         if(valor == 4){
             mudanca();
-            turno_extra = false;
-            // Não vai ter turno extra!
+            
+            
         }
     }
 }

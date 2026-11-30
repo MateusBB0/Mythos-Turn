@@ -9,7 +9,7 @@ public class Main {
         int turno = 0;
         int maxTurnos = 20;
 
-        System.out.println("=== BATALHA INICIADA ===");
+        System.out.println("=== BATALHA INICIADA ===\n");
 
         while (!jogo.jogoAcabou() && turno < maxTurnos) {
             Jogador jogadorAtual;
@@ -24,7 +24,7 @@ public class Main {
                 oponente = jogador1;
             }
 
-            System.out.println("--- Turno " + (turno + 1) + " | " + jogadorAtual.nome + " ---");
+            System.out.println("\n--- Turno " + (turno + 1) + " | " + jogadorAtual.nome + " ---\n");
             // System.out.println("HP: " + jogadorAtual.getHP() + " | PE: " + jogadorAtual.PE);
             jogadorAtual.status();
             oponente.status();
@@ -35,7 +35,7 @@ public class Main {
             jogo.jogarTurno(jogadorAtual, oponente);
 
             if (jogadorAtual.turno_extra) {
-                System.out.println("[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!");
+                System.out.println("\n[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!\n");
                 jogo.jogarTurno(jogadorAtual, oponente);
             }
 
