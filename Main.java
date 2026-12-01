@@ -2,10 +2,6 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
-<<<<<<< HEAD
-=======
-
->>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
         Jogador jogador1 = jogadores.get(0);
         Jogador jogador2 = jogadores.get(1);

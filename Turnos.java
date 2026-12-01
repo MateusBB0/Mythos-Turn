@@ -1,20 +1,15 @@
 import java.util.ArrayList;
-<<<<<<< HEAD
 import java.util.InputMismatchException;
 import java.util.Scanner;
 // Bugs: Há ataques que não dão dano, nomes que não aparecem, passivas bugadas
-public class Turnos implements Jogo {
-=======
 
-public class Turnos implements Jogo
-{
->>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
+
+public class Turnos implements Jogo{
     private ArrayList<Jogador> jogadores;
     public Scanner tec;
     public Jogador jogador1;
     public Jogador jogador2;
 
-<<<<<<< HEAD
     public void setJogadores(ArrayList<Jogador> jogadores) {
         if (jogadores != null) {
             this.jogadores = jogadores;
@@ -22,10 +17,6 @@ public class Turnos implements Jogo
     }
 
     public Turnos() {
-=======
-    public Turnos()
-    {
->>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
         this.jogadores = new ArrayList<>();
         this.tec = new Scanner(System.in);
     }
@@ -70,7 +61,6 @@ public class Turnos implements Jogo
                 System.out.println("Digite 3: Loki");
                 System.out.println("Digite 0: Fechar jogo");
 
-<<<<<<< HEAD
                 try {
                     int opcao1 = tec.nextInt();
                     Jogador escolhido = null;
@@ -158,35 +148,12 @@ public class Turnos implements Jogo
                     tec.nextLine();
                 }
             }
-=======
-        while (jogador1 == null)
-        {
-            
-            int opcao1 = tec.nextInt();
-            switch (opcao1) {
-                case 1:
-                    jogador1 = new Thor();
-                    break;
-                case 2:
-                    jogador1 = new Melquisedeque();
-                    break;
-                case 3:
-                    jogador1 = new Loki();
-                    break;
-                case 0:
-                    return null;
-                default:
-                    System.out.println("Nenhum personagem foi escolhido! tente novamente!");
-                    break;
-        
->>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
+
         }
-            while (jogador2 == null) 
-            {
+            while (jogador2 == null) {
             
                 int opcao2 = tec.nextInt();
-                switch (opcao2) 
-                {
+                switch (opcao2) {
                     case 1:
                         jogador2 = new Thor();
                         break;
@@ -201,12 +168,12 @@ public class Turnos implements Jogo
                     default:
                         System.out.println("Nenhum personagem foi escolhido! tente novamente!");
                         break;
-
-<<<<<<< HEAD
+                }
         this.jogadores.add(jogador1);
         this.jogadores.add(jogador2);
 
         return this.jogadores;
+        }
     }
 
     @Override
@@ -291,46 +258,44 @@ public class Turnos implements Jogo
             return true;
         }
         return false;
-    }
+        }
 }
-=======
-                }
-            }
-    }
-    public void jogarTurno(Jogador jogador){
+            
+
+//     public void jogarTurno(Jogador jogador){
 
         
-    }
-    public boolean jogoAcabou()
-    {
-            System.out.println("=== FIM DE JOGO ===");
-            if (jogador1.getHP() <= 0) {
-                System.out.println(jogador2.nome + " venceu por nocaute!");
-                return true;
-            } else if (jogador2.getHP() <= 0) {
-                System.out.println(jogador1.nome + " venceu por nocaute!");
-                return true;
-            } else {
-                if (jogador1.getHP() > jogador2.getHP()) {
-                    System.out.println("Limite de turnos atingido! " + jogador1.nome + " venceu com mais HP!");
-                } else if (jogador2.getHP() > jogador1.getHP()) {
-                    System.out.println("Limite de turnos atingido! " + jogador2.nome + " venceu com mais HP!");
-                    return true;
-                } else {
-                    System.out.println("Empate!");
-                    return true;
-                }
-            return false;
+//     }
+//     public boolean jogoAcabou()
+//     {
+//             System.out.println("=== FIM DE JOGO ===");
+//             if (jogador1.getHP() <= 0) {
+//                 System.out.println(jogador2.nome + " venceu por nocaute!");
+//                 return true;
+//             } else if (jogador2.getHP() <= 0) {
+//                 System.out.println(jogador1.nome + " venceu por nocaute!");
+//                 return true;
+//             } else {
+//                 if (jogador1.getHP() > jogador2.getHP()) {
+//                     System.out.println("Limite de turnos atingido! " + jogador1.nome + " venceu com mais HP!");
+//                 } else if (jogador2.getHP() > jogador1.getHP()) {
+//                     System.out.println("Limite de turnos atingido! " + jogador2.nome + " venceu com mais HP!");
+//                     return true;
+//                 } else {
+//                     System.out.println("Empate!");
+//                     return true;
+//                 }
+//             return false;
 
-    }
-
-
+//     }
 
 
-        return jogadores;
-}
+
+
+//         return jogadores;
+// }
         
 
 
     
->>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
+// >>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
