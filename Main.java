@@ -2,6 +2,10 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
+<<<<<<< HEAD
+=======
+
+>>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
         Jogador jogador1 = jogadores.get(0);
         Jogador jogador2 = jogadores.get(1);
@@ -42,6 +46,7 @@ public class Main {
             turno++;
         }
 
+<<<<<<< HEAD
         if(turno >= maxTurnos && jogador1.getHP() > 0 && jogador2.getHP() > 0){
             if (jogador1.getHP() > jogador2.getHP()) {
                 System.out.println("Limite de turnos atingido! " + jogador1.nome + " venceu com mais HP!");
@@ -50,6 +55,9 @@ public class Main {
             } else {
                 System.out.println("Empate!");
             }
+=======
+
+>>>>>>> fe61da29a2a757c364140d54779c0c5ffdd5e4c2
         }
 
         }
