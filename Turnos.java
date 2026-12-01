@@ -201,6 +201,7 @@ public class Turnos implements Jogo {
                             System.out.println(i + " - " + jogadorAtual.inventario.get(i).getNome()
                                     + " (x" + jogadorAtual.inventario.get(i).getQuantidade() + ")");
                         }
+                        System.out.println("0 - Voltar");
                         id = tec.nextInt();
                         break;
                     default:

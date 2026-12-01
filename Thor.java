@@ -33,7 +33,7 @@ final class Thor extends Jogador{
         if(valor >= 1 && valor <= 3){
 
             Habilidade atacar = this.ataques.get(id);
-            if (valor >= 1 && valor <= 3 && atacar.getElemento().equals("Trovão")) {
+            if (valor >= 1 && valor <= 3 && atacar.getElemento().equals("Trovão") && !oponente.Esquivar(this)) {
                 contador++;
                 if(contador == 2){ 
                     mudanca();

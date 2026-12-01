@@ -75,14 +75,16 @@ public abstract class Jogador{
 
         Habilidade atacar = this.ataques.get(id);
         switch (valor) {
+            case 0:
+                break;
             // Ataque básico
             case 1:
                 if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() == 0){
                     if(oponente.defender == true){
-                        int dano_reduzido = (int) (0.3*atacar.getDano());
+                        int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
                         oponente.HP -= dano_reduzido;    
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
-                        System.out.println("DEFESA! \n"+ oponente.nome+"perdeu "+ dano_reduzido +"HP");    
+                        System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP");    
                     }
                     else{
                         oponente.HP -= atacar.getDano();
@@ -104,7 +106,7 @@ public abstract class Jogador{
                 if(!atacar.getElemento().equals("Físico") && atacar.getGasta_PE() > 0){
                     if(oponente.defender == true){
                         // oponente.HP -= (int) (0.3*atacar.getDano());      
-                        int dano_reduzido = (int) (0.3*atacar.getDano());
+                        int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
                         oponente.HP -= dano_reduzido;    
                         this.PE -= atacar.getGasta_PE();  
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
@@ -131,7 +133,7 @@ public abstract class Jogador{
                 if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() > 0){
                     if(oponente.defender == true){
                         // oponente.HP -= (int) (0.3*atacar.getDano());  
-                        int dano_reduzido = (int) (0.3*atacar.getDano());
+                        int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
                         oponente.HP -= dano_reduzido;    
                         this.HP -= atacar.getGasta_HP();
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
@@ -175,6 +177,7 @@ public abstract class Jogador{
                     System.out.println(usado.getNome()+" acabou!");
                 }
                 break;
+            
         }
     }
 
