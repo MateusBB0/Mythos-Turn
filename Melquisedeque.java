@@ -14,6 +14,7 @@ final class Melquisedeque extends Jogador{
 
     @Override 
     public void descricao(){
+        System.out.println("==== "+ this.nome +" ====\n");
         System.out.println("O antigo Rei de Salém e sacerdote supremo citado nas tradições bíblicas, retratado como um guerreiro sábio de aura celestial justo. Possui atributos equilibrados e domínio sobre habilidades de Luz suporte, tendo fraqueza contra ataques de Trevas. ");
         caracteristicas();
     }

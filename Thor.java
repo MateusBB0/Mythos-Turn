@@ -15,6 +15,7 @@ final class Thor extends Jogador{
 
     @Override 
     public void descricao(){
+        System.out.println("==== "+ this.nome +" ====\n");
         System.out.println("O grande deus nórdico do trovão, empunhando seu martelo Mjolnir, está pronto para te ajudar em grandes batalhas. Ele possui alto poder físico e tem a habilidade elemental do trovão, mas tem uma agilidade 'normal' fraqueza contra ataque de fogo e gelo. ");
         caracteristicas();
     }
@@ -51,5 +52,4 @@ final class Thor extends Jogador{
         }
 
     }
-    
 }

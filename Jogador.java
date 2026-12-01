@@ -53,8 +53,10 @@ public abstract class Jogador{
     }
 
     public void pensarEstrategia(){
+        Habilidade ataque_base = ataques.get(0);
+
         System.out.println("Escolha a estratégia");
-        System.out.println("Digite\n1 - Ataque básico");
+        System.out.println("Digite\n1 - Ataque básico " + ataque_base.getDano()+ " de dano");
         System.out.println("2 - Ataques Elementais");
         System.out.println("3 - Ataques Físicos Especiais");
         System.out.println("4 - Defender");
@@ -69,9 +71,7 @@ public abstract class Jogador{
         if((valor >= 1 && valor <= 3) && oponente.Esquivar(this) == true){
             System.out.println(oponente.nome + " Esquiva!");
             return;
-         }// elseif(){
-        //     System.out.println(oponente.nome +" sofreu o golpe!");
-        // }
+        } 
 
         Habilidade atacar = this.ataques.get(id);
         switch (valor) {
@@ -79,16 +79,23 @@ public abstract class Jogador{
             case 1:
                 if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() == 0){
                     if(oponente.defender == true){
-                        oponente.HP -= (int) (0.3*atacar.getDano());    
+                        int dano_reduzido = (int) (0.3*atacar.getDano());
+                        oponente.HP -= dano_reduzido;    
+                        System.out.println("ATAQUE! "+ atacar.getNome()+"\n");
+                        System.out.println(oponente.nome +" sofreu o golpe!\n");
+                        System.out.println("DEFESA! \n"+ oponente.nome+"perdeu "+ dano_reduzido +"HP");    
                     }
                     else{
-                        oponente.HP -= atacar.getDano();    
+                        oponente.HP -= atacar.getDano();
+                        System.out.println("ATAQUE! "+ atacar.getNome()+"\n");
+                        System.out.println(oponente.nome+" perdeu "+ atacar.getDano() +"HP");    
                     }
                     
                     // Se o golpe é igual a fraqueza do adversário, terá turno extra
                     if(atacar.getElemento().equals(oponente.fraqueza)){
                         this.turno_extra = true;
-                        System.out.println("Inimigo atordoado!");
+                        System.out.println("ATAQUE! "+ atacar.getNome() +"\n");
+                        System.out.println("FRAQUEZA! Inimigo atordoado!");
                     }
                 }
                 break;
@@ -99,6 +106,7 @@ public abstract class Jogador{
                     if(oponente.defender == true){
                         oponente.HP -= (int) (0.3*atacar.getDano());      
                         this.PE -= atacar.getGasta_PE();  
+                        System.out.println("ATAQUE! "+ atacar.getNome());
                     }
                     else{
                         oponente.HP -= atacar.getDano(); 
@@ -147,7 +155,7 @@ public abstract class Jogador{
                 Itens_inventario usado = this.inventario.get(id);
                 HP += usado.getRecuperar_hp();
                 PE += usado.getRecuperar_pe();
-                usado.getQuantidade();
+                usado.reduzirQtd();
                 
 
                 if(usado.getQuantidade() <= 0){
@@ -166,12 +174,12 @@ public abstract class Jogador{
         if(!inventario.isEmpty()){
             System.out.println("Itens:");
             for (Itens_inventario item : this.inventario) {
-                System.out.println(item.nome + " x"+item.getQuantidade());
+                System.out.print(item.nome + " x"+item.getQuantidade());
                 if(item.recuperar_hp > 0){
-                    System.out.println(" Recupera " + item.getRecuperar_hp() + " pts de HP");
+                    System.out.print(" (Recupera " + item.getRecuperar_hp() + " pts de HP)\n");
                 }
                 else if(item.recuperar_pe > 0){
-                    System.out.println(" Recupera " + item.getRecuperar_pe() + " pts de PE");
+                    System.out.print(" (Recupera " + item.getRecuperar_pe() + " pts de PE)\n");
                 }
             }
         }else{
@@ -187,8 +195,8 @@ public abstract class Jogador{
         if(chance_de_esquivar < 10){
             chance_de_esquivar = 10;
         }
-        else if(chance_de_esquivar > 65){
-            chance_de_esquivar = 65;
+        else if(chance_de_esquivar > 50){
+            chance_de_esquivar = 50;
         }
         int dado = random.nextInt(1, 101); // Pega um número entre 1 e 100
         return dado <= chance_de_esquivar; // Se for true, esquivou, se for false, levou um golpe
@@ -198,28 +206,34 @@ public abstract class Jogador{
     public abstract void descricao(); // História do personagem
 
     protected void caracteristicas(){
-         System.out.println("Fraqueza: " + this.fraqueza);
-        System.out.println("Habilidades: ");
+        System.out.println("Fraqueza: " + this.fraqueza);
+        System.out.println();
+        System.out.println("===== Habilidades =====");
+        
+        System.out.println("Ataques Elementais: ");
         for(Habilidade golpes : ataques){
             if(!golpes.getElemento().equals("Físico")){
-                System.out.println("Ataques Elementais: ");
-                System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_PE());
-            }else{
-                System.out.println("Ataques Físicos Especiais: ");
-                System.out.println(golpes.getNome() + golpes.getDano() +" de dano" + golpes.getElemento() + golpes.getGasta_HP());
+                System.out.println(golpes.getNome() + " " +golpes.getDano() +" de dano    " + golpes.getElemento() +" "+golpes.getGasta_PE() + "PE");
             }
         }
 
-        System.out.println("Inventário: ");
+        System.out.println("\nAtaques Físicos Especiais: ");
+        for (Habilidade golpes : ataques) {
+            if(golpes.getElemento().equals("Físico")){
+                System.out.println(golpes.getNome() +" "+ golpes.getDano() +" de dano    " + golpes.getElemento() +" "+ golpes.getGasta_HP()+"HP");
+            }
+        }
+        System.out.println("=============");
+        System.out.println("\nInventário: ");
         if(!inventario.isEmpty()){
             System.out.println("Itens:");
             for (Itens_inventario item : this.inventario) {
-                System.out.println(item.nome + " x"+item.getQuantidade());
+                System.out.print(item.nome + " x"+item.getQuantidade());
                 if(item.recuperar_hp > 0){
-                    System.out.println(" Recupera " + item.getRecuperar_hp() + " pts de HP");
+                    System.out.print(" (Recupera " + item.getRecuperar_hp() + " pts de HP)\n");
                 }
                 else if(item.recuperar_pe > 0){
-                    System.out.println(" Recupera " + item.getRecuperar_pe() + " pts de PE");
+                    System.out.print(" (Recupera " + item.getRecuperar_pe() + " pts de PE)\n");
                 }
             }
         }else{

@@ -5,7 +5,7 @@ final class Loki extends Jogador{
 
     public boolean esquivou = false;
     public Loki(){
-        super("Loki", 300, 60, 35, 1, "Luz");
+        super("Loki", 300, 60, 25, 1, "Luz");
         this.ataques.add(new Habilidade("Golpe básico", 8, "Físico",0, 0));
         this.ataques.add(new Habilidade("Neblina escura", 65, "Trevas", 0, 5));
         this.ataques.add(new Habilidade("Lâmina fulgaz", 100, "Físico",30, 0));
@@ -18,7 +18,9 @@ final class Loki extends Jogador{
 
     @Override 
     public void descricao(){
+        System.out.println("==== "+ this.nome +" ====\n");
         System.out.println("O astuto deus nórdico da trapaça e das ilusões. Tem baixa resistência física, mas altíssima Agilidade e domínio sobre ataques de Trevas e Fogo, possuindo fraqueza contra as habilidades de Luz.");
+        caracteristicas();
     }
 
     // Muda a regra de esquiva
@@ -34,12 +36,13 @@ final class Loki extends Jogador{
     // Mudança em esquivar: Loki terá um bônus de 15%!
     public boolean Esquivar(Jogador oponente) {
         int agilidade_defensor = getAgilidade();
+        // 10 + 25 + 15 = 50
         int chance_de_esquivar = 10 + agilidade_defensor + 15;
         if(chance_de_esquivar < 10){
             chance_de_esquivar = 10;
         }
-        else if(chance_de_esquivar > 70){
-            chance_de_esquivar = 70;
+        else if(chance_de_esquivar > 60){
+            chance_de_esquivar = 60;
         }
         int dado = random.nextInt(1, 100);
 
