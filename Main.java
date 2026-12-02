@@ -3,6 +3,12 @@ public class Main {
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
+
+        jogo.musicaMenu.parar();
+        MusicPlayer musica = new MusicPlayer();
+        musica.tocar("sounds/batalha.wav");
+        musica.setVolume(0.3f);
+
         Jogador jogador1 = jogadores.get(0);
         Jogador jogador2 = jogadores.get(1);
 
@@ -25,11 +31,9 @@ public class Main {
             }
 
             System.out.println("\n--- Turno " + (turno + 1) + " | " + jogadorAtual.nome + " ---\n");
-            // System.out.println("HP: " + jogadorAtual.getHP() + " | PE: " + jogadorAtual.PE);
             jogadorAtual.status();
             oponente.status();
 
-            // System.out.println("HP do oponente: " + (jogadorAtual == jogador1 ? jogador2.getHP() : jogador1.getHP()));
             System.out.println();
 
             jogo.jogarTurno(jogadorAtual, oponente);
@@ -42,6 +46,8 @@ public class Main {
             turno++;
         }
 
+        musica.parar();
+
         if(turno >= maxTurnos && jogador1.getHP() > 0 && jogador2.getHP() > 0){
             if (jogador1.getHP() > jogador2.getHP()) {
                 System.out.println("Limite de turnos atingido! " + jogador1.nome + " venceu com mais HP!");
@@ -52,29 +58,5 @@ public class Main {
             }
         }
 
-        }
-    }
-
-/* 
-import java.util.Scanner;
-public class Main {
-    public static void main(String[] args) {
-        Scanner tec = new Scanner(System.in);
-
-        
-        System.out.println("Escolha um personagem:\nDigite 1: Thor\nDigite 2: Melquesideque\nDigite 3: Loki");
-        int personagem = tec.nextInt();
-        if (personagem == 1) {
-            Jogador jogador3 = new Thor();
-        }
-        if (personagem == 2) {
-            Jogador jogador3 = new Melquisedeque();
-        }
-        if (personagem == 3) {
-            Jogador jogador3 = new Loki();
->>>>>>> 43ddb2d47bbf71f2eb1d768b1c513d25ca8cbfb0
-        }
-
     }
 }
-    */
