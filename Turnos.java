@@ -7,6 +7,7 @@ public class Turnos implements Jogo {
     public Scanner tec;
     public Jogador jogador1;
     public Jogador jogador2;
+    public MusicPlayer musicaMenu = new MusicPlayer();
 
     public void setJogadores(ArrayList<Jogador> jogadores) {
         if (jogadores != null) {
@@ -45,6 +46,9 @@ public class Turnos implements Jogo {
 
     @Override
     public ArrayList<Jogador> iniciarJogo() {
+        musicaMenu.tocar("sounds/menu.wav");
+        musicaMenu.setVolume(0.3f);
+
         System.out.println("BEM VINDO AO MYTHOS TURN!");
         this.jogadores = new ArrayList<>();
         this.jogador1 = null;
@@ -102,7 +106,7 @@ public class Turnos implements Jogo {
                     Jogador escolhido = null;
 
                     switch (opcao2) {
-                        case 1:   
+                        case 1:
                             if(jogador1.nome.equals("Thor")){
                                 System.out.println("Não pode escolher o mesmo personagem!");
                                 jogador2 = null;
@@ -110,7 +114,7 @@ public class Turnos implements Jogo {
                             }else{
                                 escolhido = new Thor();
                                 break;
-                            }   
+                            }
                         case 2:
                             if(jogador1.nome.equals("Melquisedeque")){
                                 System.out.println("Não pode escolher o mesmo personagem!");
@@ -166,14 +170,12 @@ public class Turnos implements Jogo {
                 int valor = tec.nextInt();
                 int id = 0;
                 switch (valor) {
-                    case 1: 
+                    case 1:
                        id = 0;
                         break;
                     case 2:
                         System.out.println("Escolha o número do ataque elementar:");
-                        // int a = 0;
                         for (int i = 0; i < jogadorAtual.ataques.size(); i++) {
-                            
                             if(!jogadorAtual.ataques.get(i).getElemento().equals("Físico")){
                                 String nome = jogadorAtual.ataques.get(i).getNome();
                                 System.out.println(i + " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_PE() +"PE)");
@@ -183,7 +185,8 @@ public class Turnos implements Jogo {
                         break;
                     case 3:
                         System.out.println("Escolha o número do ataque físico especial:");
-                        for (int i = 1; i < jogadorAtual.ataques.size(); i++) {
+
+                        for (int i = 0; i < jogadorAtual.ataques.size(); i++) {
                             if(jogadorAtual.ataques.get(i).getElemento().equals("Físico")){
                                 String nome = jogadorAtual.ataques.get(i).getNome();
                                 System.out.println(i+ " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_HP() +"HP)");
@@ -192,7 +195,6 @@ public class Turnos implements Jogo {
                         id = tec.nextInt();
                         break;
                     case 4:
-                        // Defender
                         break;
                     case 5:
                         System.out.println("Escolha o número do item:");
@@ -206,9 +208,9 @@ public class Turnos implements Jogo {
                     default:
                         System.out.println("Opção inválida! Escolha uma opção de 1 a 5");
                         jogadorAtual.turno_extra = true;
-                        continue; // pula o Aplicar estratégia
+                        continue;
                 }
-                
+
                 jogadorAtual.aplicarEstrategia(oponente, valor, id);
 
             } catch (IndexOutOfBoundsException e) {
@@ -228,10 +230,16 @@ public class Turnos implements Jogo {
         if (jogador1.getHP() <= 0) {
             System.out.println("=== FIM DE JOGO ===");
             System.out.println(jogador2.nome + " venceu por nocaute!");
+            musicaMenu.parar();
+            MusicPlayer musicaVitoria = new MusicPlayer();
+            musicaVitoria.tocarUmaVez("sounds/vitoria.wav");
             return true;
         } else if (jogador2.getHP() <= 0) {
             System.out.println("=== FIM DE JOGO ===");
             System.out.println(jogador1.nome + " venceu por nocaute!");
+            musicaMenu.parar();
+            MusicPlayer musicaVitoria = new MusicPlayer();
+            musicaVitoria.tocarUmaVez("sounds/vitoria.wav");
             return true;
         }
         return false;

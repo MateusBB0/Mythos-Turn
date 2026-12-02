@@ -1,8 +1,15 @@
 import java.util.*;
 public class Main {
+    // Bug: A passiva do Melquisedeque está com erro: não ativa e depois de outro turno ativa
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
+
+        jogo.musicaMenu.parar();
+        MusicPlayer musica = new MusicPlayer();
+        musica.tocar("sounds/batalha.wav");
+        musica.setVolume(0.3f);
+
         Jogador jogador1 = jogadores.get(0);
         Jogador jogador2 = jogadores.get(1);
 
@@ -25,11 +32,9 @@ public class Main {
             }
 
             System.out.println("\n--- Turno " + (turno + 1) + " | " + jogadorAtual.nome + " ---\n");
-            // System.out.println("HP: " + jogadorAtual.getHP() + " | PE: " + jogadorAtual.PE);
             jogadorAtual.status();
             oponente.status();
 
-            // System.out.println("HP do oponente: " + (jogadorAtual == jogador1 ? jogador2.getHP() : jogador1.getHP()));
             System.out.println();
 
             jogo.jogarTurno(jogadorAtual, oponente);
@@ -42,6 +47,8 @@ public class Main {
             turno++;
         }
 
+        musica.parar();
+
         if(turno >= maxTurnos && jogador1.getHP() > 0 && jogador2.getHP() > 0){
             if (jogador1.getHP() > jogador2.getHP()) {
                 System.out.println("Limite de turnos atingido! " + jogador1.nome + " venceu com mais HP!");
@@ -52,6 +59,5 @@ public class Main {
             }
         }
 
-        }
     }
-
+}
