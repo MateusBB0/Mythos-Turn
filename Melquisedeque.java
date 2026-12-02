@@ -24,9 +24,9 @@ final class Melquisedeque extends Jogador{
     public void mudanca(){
         this.escudo = true;
         this.defender = false;
-        System.out.println("Égide de Salém Ativada! \n (30% a menos de dano e 30% refletem no inimigo)");
+        System.out.println("Égide de Salém Ativada! \n (50% a menos de dano e 30% refletem no inimigo)");
     }
-
+    @Override 
     public void receberDano(int dano, Jogador oponente){
         if (escudo == true) {
             this.HP -= (int) (dano* 0.5); // defender 50% do ataque
@@ -35,7 +35,7 @@ final class Melquisedeque extends Jogador{
             System.out.println("Pasiva 'Égide de Salém' ativada! Defende 50% do ataque e reflete 30%");
             escudo = false;
         }else{
-            super.receberDano(dano);
+            super.receberDano(dano,oponente);
         }
                 
     }

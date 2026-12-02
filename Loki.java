@@ -1,5 +1,4 @@
 
-import java.util.*;
 
 final class Loki extends Jogador{
 
@@ -8,7 +7,7 @@ final class Loki extends Jogador{
         super("Loki", 300, 60, 25, 1, "Luz");
         this.ataques.add(new Habilidade("Golpe básico", 8, "Físico",0, 0));
         this.ataques.add(new Habilidade("Neblina escura", 65, "Trevas", 0, 5));
-        this.ataques.add(new Habilidade("Lâmina fulgaz", 100, "Físico",30, 0));
+        this.ataques.add(new Habilidade("Lâmina fulgaz", 70, "Físico",30, 0));
         this.ataques.add(new Habilidade("Arma de fogo", 80, "Fogo", 0, 20));
         
         this.inventario.add(new Itens_inventario("Poção de Cura", 10, 50, 0));
@@ -30,8 +29,6 @@ final class Loki extends Jogador{
         caracteristicas();
     }
 
-    Random random = new Random();
-
     @Override
     // Mudança em esquivar: Loki terá um bônus de 15%!
     public boolean Esquivar(Jogador oponente) {
@@ -44,7 +41,7 @@ final class Loki extends Jogador{
         else if(chance_de_esquivar > 60){
             chance_de_esquivar = 60;
         }
-        int dado = random.nextInt(1, 100);
+        int dado = random.nextInt(1, 101);
 
         boolean esquivou = dado <= chance_de_esquivar;
         if (esquivou) {

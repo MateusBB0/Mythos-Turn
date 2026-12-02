@@ -121,7 +121,7 @@ public class Turnos implements Jogo {
                                 break;
                             }
                         case 3:
-                            if(jogador1.nome.equals("Melquisedeque")){
+                            if(jogador1.nome.equals("Loki")){
                                 System.out.println("Não pode escolher o mesmo personagem!");
                                 jogador2 = null;
                                 continue;
@@ -183,8 +183,7 @@ public class Turnos implements Jogo {
                         break;
                     case 3:
                         System.out.println("Escolha o número do ataque físico especial:");
-                        // int b = 0;
-                        for (int i = 0; i < jogadorAtual.ataques.size(); i++) {
+                        for (int i = 1; i < jogadorAtual.ataques.size(); i++) {
                             if(jogadorAtual.ataques.get(i).getElemento().equals("Físico")){
                                 String nome = jogadorAtual.ataques.get(i).getNome();
                                 System.out.println(i+ " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_HP() +"HP)");

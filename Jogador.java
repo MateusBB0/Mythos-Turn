@@ -25,6 +25,11 @@ public abstract class Jogador{
     }
 
     // Resolver o bug da passiva do Melquisedeque
+    public void receberDano(int dano, Jogador oponente){
+        HP -= dano;
+    }
+
+
     public void receberDano(int dano){
         HP -= dano;
     }
