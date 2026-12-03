@@ -86,7 +86,8 @@ public abstract class Jogador{
             case 1:
                 if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() == 0){
                     if(oponente.defender == true){
-                        int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
+                        // int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
+                        int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                         oponente.HP -= dano_reduzido;    
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
                         System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP");    
@@ -111,7 +112,8 @@ public abstract class Jogador{
                 if(!atacar.getElemento().equals("Físico") && atacar.getGasta_PE() > 0){
                     if(oponente.defender == true){
                         // oponente.HP -= (int) (0.3*atacar.getDano());      
-                        int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
+                        // int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
+                        int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                         oponente.HP -= dano_reduzido;    
                         this.PE -= atacar.getGasta_PE();  
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
@@ -137,8 +139,9 @@ public abstract class Jogador{
             case 3:
                 if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() > 0){
                     if(oponente.defender == true){
-                        // oponente.HP -= (int) (0.3*atacar.getDano());  
-                        int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
+                        // oponente.HP -= (int) (0.3*atacar.getDano()); 
+                        // int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
+                        int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                         oponente.HP -= dano_reduzido;    
                         this.HP -= atacar.getGasta_HP();
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
@@ -153,7 +156,7 @@ public abstract class Jogador{
                     // Se o golpe é igual a fraqueza do adversário, terá turno extra
                     if(atacar.getElemento().equals(oponente.fraqueza)){
                         this.turno_extra = true;
-                        System.out.println("\nATAQUE! "+ atacar.getNome() +"\n");
+                        // System.out.println("\nATAQUE! "+ atacar.getNome() +"\n");
                         System.out.println("FRAQUEZA! Inimigo atordoado!");
                     }
                 }

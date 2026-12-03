@@ -1,8 +1,6 @@
 
 
 final class Loki extends Jogador{
-
-    public boolean esquivou = false;
     public Loki(){
         super("Loki", 300, 60, 25, 1, "Luz");
         this.ataques.add(new Habilidade("Golpe básico", 8, "Físico",0, 0));
@@ -26,7 +24,7 @@ final class Loki extends Jogador{
     @Override 
     public void mudanca(){
         System.out.println("Passo Trapaceiro Ativada! \n (Aumenta a probabilidade de esquivar e, quando desvia, drena 15HP do inimigo)");
-        caracteristicas();
+        // caracteristicas();
     }
 
     @Override
