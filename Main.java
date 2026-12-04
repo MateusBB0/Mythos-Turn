@@ -10,13 +10,14 @@ public class Main {
         musica.tocar("sounds/batalha.wav");
         musica.setVolume(0.3f);
 
+
         Jogador jogador1 = jogadores.get(0);
         Jogador jogador2 = jogadores.get(1);
 
         int turno = 0;
         int maxTurnos = 20;
 
-        System.out.println("=== BATALHA INICIADA ===\n");
+        System.out.println("\n=== BATALHA INICIADA ===\n");
 
         while (!jogo.jogoAcabou() && turno < maxTurnos) {
             Jogador jogadorAtual;
@@ -39,7 +40,7 @@ public class Main {
 
             jogo.jogarTurno(jogadorAtual, oponente);
 
-            if (jogadorAtual.turno_extra) {
+            if (jogadorAtual.turno_extra && oponente.getHP() > 0) {
                 System.out.println("\n[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!\n");
                 jogo.jogarTurno(jogadorAtual, oponente);
             }

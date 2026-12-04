@@ -15,7 +15,7 @@ public abstract class Jogador{
     // Não tem como colocar ArrayList como parâmetro
     public Jogador(String nome, int HP, int PE, int agilidade, int idPersonagem, String fraqueza){
         this.nome = nome;
-        this.HP = HP;
+        setHP(HP);
         this.PE = PE;
         this.ataques = new ArrayList<>();
         this.inventario = new ArrayList<>();
@@ -39,8 +39,28 @@ public abstract class Jogador{
         System.out.println("Defesa ativada!");
     }
 
+    public void setHP(int HP){
+        if (HP >= 0) {
+            this.HP = HP;
+        }else{
+            throw new IllegalArgumentException("HP abaixo de 0!");
+        }
+    }
+
     public int getHP() {
         return HP;
+    }
+
+    public int getPE() {
+        return PE;
+    }
+
+    public void setPE(int PE) {
+        if(PE >= 0){
+            this.PE = PE;
+        }else{
+            throw new IllegalArgumentException("PE abaixo de 0!");
+        }
     }
 
     public void setAgilidade(int agilidade){
@@ -88,7 +108,8 @@ public abstract class Jogador{
                     if(oponente.defender == true){
                         // int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
                         int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
-                        oponente.HP -= dano_reduzido;    
+                        // oponente.HP -= dano_reduzido;    
+                        receberDano(dano_reduzido);
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
                         System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP");    
                     }
@@ -114,10 +135,11 @@ public abstract class Jogador{
                         // oponente.HP -= (int) (0.3*atacar.getDano());      
                         // int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
                         int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
-                        oponente.HP -= dano_reduzido;    
+                        // oponente.HP -= dano_reduzido;  
+                        receberDano(dano_reduzido);
                         this.PE -= atacar.getGasta_PE();  
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
-                        System.out.println("DEFESA! \n"+ oponente.nome+"perdeu "+ dano_reduzido +"HP"); 
+                        System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP"); 
                     }
                     else{
                         oponente.HP -= atacar.getDano(); 
@@ -142,10 +164,11 @@ public abstract class Jogador{
                         // oponente.HP -= (int) (0.3*atacar.getDano()); 
                         // int dano_reduzido = (int) (atacar.getDano() + (0.3*atacar.getDano()));
                         int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
-                        oponente.HP -= dano_reduzido;    
+                        // oponente.HP -= dano_reduzido;    
+                        receberDano(dano_reduzido);
                         this.HP -= atacar.getGasta_HP();
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
-                        System.out.println("DEFESA! \n"+ oponente.nome+"perdeu "+ dano_reduzido +"HP");  
+                        System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP");  
                     }
                     else{
                         oponente.HP -= atacar.getDano(); 
@@ -263,5 +286,7 @@ public abstract class Jogador{
             System.out.println("Nenhum item");
         }
     }
+
+    
     
 }

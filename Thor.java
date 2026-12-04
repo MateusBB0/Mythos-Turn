@@ -33,7 +33,7 @@ final class Thor extends Jogador{
         if(valor >= 1 && valor <= 3){
 
             Habilidade atacar = this.ataques.get(id);
-            if (valor >= 1 && valor <= 3 && atacar.getElemento().equals("Trovão") && !oponente.Esquivar(this)) {
+            if (atacar.getElemento().equals("Trovão")) {
                 contador++;
                 if(contador == 2){ 
                     mudanca();
@@ -45,11 +45,12 @@ final class Thor extends Jogador{
                             ataq.dano = (int) (ataq.dano * 1.3);
                             System.out.println("Sobrecarga! O dano de "+ ataq.getNome() +" aumentou em 30%!");
                             oponente.receberDano(ataq.dano);
+                            sobrecarga = false;
                         }
                     }
                 }
             }
         }
-
     }
+
 }

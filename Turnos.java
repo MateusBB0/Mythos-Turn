@@ -78,7 +78,10 @@ public class Turnos implements Jogo {
                             escolhido = new Loki();
                             break;
                         case 0:
-                            System.out.println("Saindo do jogo.");
+                            musicaMenu.parar();
+                            if (jogadores == null) {
+                                throw new IllegalArgumentException("Saindo do jogo");
+                            }
                             return null;
                         default:
                             System.out.println("Nenhum personagem foi escolhido! Tente novamente!");
@@ -181,29 +184,49 @@ public class Turnos implements Jogo {
                                 System.out.println(i + " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_PE() +"PE)");
                             }
                         }
+                        System.out.println("0 - Voltar");
                         id = tec.nextInt();
+                        
+                        if(id == 0){
+                            jogadorAtual.turno_extra = true;
+                            continue; //acaba o loop e volta com outro turno
+                        }
+
                         break;
                     case 3:
                         System.out.println("Escolha o número do ataque físico especial:");
 
-                        for (int i = 0; i < jogadorAtual.ataques.size(); i++) {
+                        for (int i = 1; i < jogadorAtual.ataques.size(); i++) {
                             if(jogadorAtual.ataques.get(i).getElemento().equals("Físico")){
                                 String nome = jogadorAtual.ataques.get(i).getNome();
                                 System.out.println(i+ " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_HP() +"HP)");
                             }
                         }
+                        System.out.println("0 - Voltar");
                         id = tec.nextInt();
+
+                        if(id == 0){
+                            jogadorAtual.turno_extra = true;
+                            continue; //acaba o loop e volta com outro turno
+                        }
+
                         break;
                     case 4:
                         break;
                     case 5:
                         System.out.println("Escolha o número do item:");
                         for (int i = 0; i < jogadorAtual.inventario.size(); i++) {
-                            System.out.println(i + " - " + jogadorAtual.inventario.get(i).getNome()
+                            System.out.println(i+1 + " - " + jogadorAtual.inventario.get(i).getNome()
                                     + " (x" + jogadorAtual.inventario.get(i).getQuantidade() + ")");
                         }
                         System.out.println("0 - Voltar");
                         id = tec.nextInt();
+                        int escolha_temporario = id;
+                        if(escolha_temporario == 0){
+                            jogadorAtual.turno_extra = true;
+                            continue; //acaba o loop e volta com outro turno
+                        }
+                        id = escolha_temporario-1; // ajuste para voltar ao item 0 e contar
                         break;
                     default:
                         System.out.println("Opção inválida! Escolha uma opção de 1 a 5");
