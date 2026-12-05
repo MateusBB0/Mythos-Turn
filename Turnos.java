@@ -160,7 +160,7 @@ public class Turnos implements Jogo {
 
     @Override
     public void jogarTurno(Jogador jogadorAtual, Jogador oponente) {
-        do {
+        do{
             jogadorAtual.defender = false;
             jogadorAtual.turno_extra = false;
             System.out.println("\nVez de " + jogadorAtual.nome + ":");

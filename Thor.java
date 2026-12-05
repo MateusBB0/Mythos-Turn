@@ -31,15 +31,15 @@ final class Thor extends Jogador{
         int reiniciar_dano = 0;
         boolean sobrecarga_usada = false;
 
-        // Antes de atacar: se a sobrecarga já estava pronta, vai buffa o golpe escolhido
+        // Antes de atacar: se a sobrecarga já estava pronta, vai buffar o golpe escolhido
         if (valor == 2 && id >= 0 && id < this.ataques.size()) {
             atacar = this.ataques.get(id);
-            if (this.sobrecarga && atacar.getElemento().equals("Trovão") && this.PE >= atacar.getGasta_PE()) {
+            if (this.sobrecarga && atacar.getElemento().equals("Trovão") && this.PE >= atacar.getGasta_PE() && !oponente.Esquivar(this)) {
                 reiniciar_dano = atacar.getDano();
                 atacar.dano = (int) (atacar.dano * 1.3);
                 sobrecarga_usada = true;
                 this.sobrecarga = false;
-                System.out.println("Sobrecarga! O dano de " + atacar.getNome() + " aumentou em 30%!");
+                System.out.println("OVERCHARGE! O dano de " + atacar.getNome() + " aumentou em 30%!(" + atacar.dano +" de dano)");
             }
         }
 

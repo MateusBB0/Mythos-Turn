@@ -34,7 +34,7 @@ final class Melquisedeque extends Jogador{
 
     @Override 
     public void receberDano(int dano, Jogador oponente){
-        if (escudo == true) {
+        if (this.escudo == true) {
             int dano_sofrido = (int) (dano * 0.5); // defender 50% do ataque
             int reflexao = (int) (dano * 0.3); // refletir 30%
             setHP(this.getHP() - dano_sofrido); 
@@ -52,14 +52,17 @@ final class Melquisedeque extends Jogador{
 
     @Override 
     public void aplicarEstrategia(Jogador oponente,int valor, int id) {
-        int pe_antigo = getPE();
-        int hp_antigo = getHP();
+        if (valor != 4) {
+            this.escudo = false;
+        }
+        // int pe_antigo = getPE();
+        int hp_antigo_op = oponente.getHP();
 
         super.aplicarEstrategia(oponente, valor, id);
         
-        // Quando a persona ativa se Defende, ativa a passiva "Égide de Salém", 
-        if(valor >= 1 && valor <= 3 || pe_antigo < this.getPE() || hp_antigo < this.getHP()){
-            this.PE += 5; 
+        // recupera 5 PE se realmente atacou 
+        if(valor >= 1 && valor <= 3 && oponente.getHP() < hp_antigo_op){
+            setPE(this.getPE() + 5);
             // Recupera PE a cada ataque
             System.out.println(this.nome + " +5PE");
         }
