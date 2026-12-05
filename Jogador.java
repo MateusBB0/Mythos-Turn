@@ -132,11 +132,11 @@ public abstract class Jogador{
             case 2:
                 if (getPE() >= atacar.getGasta_PE()) {
                     if(!atacar.getElemento().equals("Físico")){
-                        if(oponente.Esquivar(this) == true){
+                        if(oponente.Esquivar(this)){
+                            this.setPE(this.PE - atacar.getGasta_PE());
                             System.out.println(oponente.nome + " Esquiva!");
                             return;
-                        } 
-
+                        }
                         if(oponente.defender == true){
                             int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                             oponente.receberDano(dano_reduzido,this);
@@ -166,24 +166,22 @@ public abstract class Jogador{
 
             // Ataques físicos especiais
             case 3:
-                if(getHP() > atacar.getGasta_HP()){
-                    if(oponente.Esquivar(this) == true){
-                        System.out.println(oponente.nome + " Esquiva!");
-                        return;
-                    } 
-
+                if(getHP() >= atacar.getGasta_HP()){
+                    if(oponente.Esquivar(this)){
+                            this.setHP(this.HP - atacar.getGasta_HP());
+                            System.out.println(oponente.nome + " Esquiva!");
+                            return;
+                    }
                     if(atacar.getElemento().equals("Físico")){
                         if(oponente.defender == true){
                             int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                             oponente.receberDano(dano_reduzido,this);
-                            // this.HP -= atacar.getGasta_HP();
                             setHP(this.HP - atacar.getGasta_HP());
                             System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
                             System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP");  
                         }
                         else{
                             oponente.receberDano(atacar.getDano(),this);
-                            // this.HP -= atacar.getGasta_HP(); 
                             setHP(this.HP - atacar.getGasta_HP());
                             System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
                             System.out.println(oponente.nome+" perdeu "+ atacar.getDano() +"HP");
@@ -206,12 +204,13 @@ public abstract class Jogador{
             case 5:
                 if (inventario.isEmpty()) {
                     System.out.println("Não há itens utilizáveis!");
+                    this.turno_extra = true;
                     break;
                 }
 
                 Itens_inventario usado = this.inventario.get(id);
-                HP += usado.getRecuperar_hp();
-                PE += usado.getRecuperar_pe();
+                setHP(this.HP + usado.getRecuperar_hp());
+                setPE(this.PE + usado.getRecuperar_pe());
                 usado.reduzirQtd();
                 
 
