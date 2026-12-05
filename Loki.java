@@ -5,7 +5,7 @@ final class Loki extends Jogador{
         super("Loki", 300, 60, 25, 1, "Luz");
         this.ataques.add(new Habilidade("Golpe básico", 8, "Físico",0, 0));
         this.ataques.add(new Habilidade("Neblina escura", 65, "Trevas", 0, 5));
-        this.ataques.add(new Habilidade("Lâmina fulgaz", 70, "Físico",30, 0));
+        this.ataques.add(new Habilidade("Lâmina fugaz", 70, "Físico",30, 0));
         this.ataques.add(new Habilidade("Arma de fogo", 80, "Fogo", 0, 20));
         
         this.inventario.add(new Itens_inventario("Poção de Cura", 10, 50, 0));
@@ -45,7 +45,7 @@ final class Loki extends Jogador{
         if (esquivou) {
             mudanca();
             // Passiva: drenar 15 HP do oponente
-            oponente.HP -= 15;
+            oponente.setHP(oponente.getHP() - 15);
             this.HP += 15;
             System.out.println("Drenou 15HP do inimigo");
         }

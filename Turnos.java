@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
-// Bugs: Há ataques que não dão dano, nomes que não aparecem, passivas bugadas
 public class Turnos implements Jogo {
     private ArrayList<Jogador> jogadores;
     public Scanner tec;
@@ -190,6 +189,12 @@ public class Turnos implements Jogo {
                             continue; //acaba o loop e volta com outro turno
                         }
 
+                        if(jogadorAtual.ataques.get(id).getElemento().equals("Físico")){
+                            System.out.println("Opção inválida! Escolha um ataque elemental da lista.");
+                            jogadorAtual.turno_extra = true;
+                            continue;
+                        }
+
                         break;
                     case 3:
                         System.out.println("Escolha o número do ataque físico especial:");
@@ -208,24 +213,37 @@ public class Turnos implements Jogo {
                             continue; //acaba o loop e volta com outro turno
                         }
 
+                        if(!jogadorAtual.ataques.get(id).getElemento().equals("Físico")){
+                            System.out.println("Opção inválida! Escolha um ataque físico especial da lista.");
+                            jogadorAtual.turno_extra = true;
+                            continue;
+                        }
+
                         break;
                     case 4:
                         break;
                     case 5:
-                        System.out.println("Escolha o número do item:");
-                        for (int i = 0; i < jogadorAtual.inventario.size(); i++) {
-                            System.out.println(i+1 + " - " + jogadorAtual.inventario.get(i).getNome()
-                                    + " (x" + jogadorAtual.inventario.get(i).getQuantidade() + ")");
-                        }
-                        System.out.println("0 - Voltar");
-                        id = tec.nextInt();
-                        int escolha_temporario = id;
-                        if(escolha_temporario == 0){
+                        if(!jogadorAtual.inventario.isEmpty()){
+                            System.out.println("Escolha o número do item:");
+                            for (int i = 0; i < jogadorAtual.inventario.size(); i++) {
+                                System.out.println(i+1 + " - " + jogadorAtual.inventario.get(i).getNome()
+                                        + " (x" + jogadorAtual.inventario.get(i).getQuantidade() + ")");
+                            }
+                            System.out.println("0 - Voltar");
+                            id = tec.nextInt();
+                            int escolha_temporario = id;
+                            if(escolha_temporario == 0){
+                                jogadorAtual.turno_extra = true;
+                                continue; //acaba o loop e volta com outro turno
+                            }
+                            id = escolha_temporario-1; // ajuste para voltar ao item 0 e contar
+                            break;
+                        }else{
+                            System.out.println("Não há itens utilizáveis!");
                             jogadorAtual.turno_extra = true;
-                            continue; //acaba o loop e volta com outro turno
+                            continue;
                         }
-                        id = escolha_temporario-1; // ajuste para voltar ao item 0 e contar
-                        break;
+                        
                     default:
                         System.out.println("Opção inválida! Escolha uma opção de 1 a 5");
                         jogadorAtual.turno_extra = true;

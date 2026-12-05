@@ -41,6 +41,8 @@ final class Melquisedeque extends Jogador{
             oponente.setHP(oponente.HP - reflexao); 
             System.out.println("\nPassiva 'Égide de Salém' ativada!\nDefende 50% do ataque (sofreu "+ dano_sofrido +" de dano) e reflete 30% (refletiu "+ reflexao +" de dano)");
             this.escudo = false;
+            turno_extra = false; // Não vai ter turno extra!
+
         }else{
             super.receberDano(dano,oponente);
         }
@@ -52,7 +54,6 @@ final class Melquisedeque extends Jogador{
         int hp_antigo = getHP();
 
         super.aplicarEstrategia(oponente, valor, id);
-        turno_extra = false; // Não vai ter turno extra!
         
         // Quando a persona ativa se Defende, ativa a passiva "Égide de Salém", 
         if(valor >= 1 && valor <= 3 || pe_antigo < this.getPE() || hp_antigo < this.getHP()){

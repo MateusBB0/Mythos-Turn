@@ -52,7 +52,7 @@ final class Thor extends Jogador{
         }
 
         // DEPOIS de atacar: só conta carga se era Trovão e o inimigo realmente tomou dano
-        if (atacar != null && atacar.getElemento().equals("Trovão") && oponente.getHP() < hp_oponente_antes) {
+        if (atacar != null && atacar.getElemento().equals("Trovão") && oponente.getHP() < hp_oponente_antes && !sobrecarga_usada) {
             contador++;
             if (contador == 2) {
                 mudanca(); // Prepara a sobrecarga para o PRÓXIMO ataque

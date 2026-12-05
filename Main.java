@@ -1,6 +1,5 @@
 import java.util.*;
 public class Main {
-    // Bug: A passiva do Melquisedeque está com erro: não ativa e depois de outro turno ativa
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();

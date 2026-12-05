@@ -24,12 +24,11 @@ public abstract class Jogador{
 
     // Resolver o bug da passiva do Melquisedeque
     public void receberDano(int dano, Jogador oponente){
-        this.HP -= dano;
+        setHP(this.HP - dano);
     }
 
-
     public void receberDano(int dano){
-        HP -= dano;
+        setHP(this.HP - dano);
     }
 
     public void defesa(){
@@ -89,13 +88,13 @@ public abstract class Jogador{
 
         
 
-        Habilidade atacar = this.ataques.get(id);
         switch (valor) {
             
             case 0:
                 break;
             // Ataque básico
             case 1:
+                Habilidade atacar = this.ataques.get(id);
                 if(atacar.getElemento().equals("Físico") && atacar.getGasta_HP() == 0){
 
                     if(oponente.Esquivar(this) == true){
@@ -106,22 +105,19 @@ public abstract class Jogador{
                     if(oponente.defender == true){
                         int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                         oponente.receberDano(dano_reduzido,this);
-                        setHP(this.HP - dano_reduzido);
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
                         System.out.println("DEFESA! \n"+ oponente.nome+" perdeu "+ dano_reduzido +"HP");    
                     }
                     else{
                         // oponente.HP -= atacar.getDano();
                         oponente.receberDano(atacar.getDano(),this);
-                        setHP(this.HP - atacar.getDano());
                         System.out.println("\nATAQUE! "+ atacar.getNome()+"\n");
                         System.out.println(oponente.nome+" perdeu "+ atacar.getDano() +"HP");    
                     }
                     
                     // Se o golpe é igual a fraqueza do adversário, terá turno extra
-                    if(atacar.getElemento().equals(oponente.fraqueza)){
+                    if(atacar.getElemento().equals(oponente.fraqueza) && oponente.getHP() > 0){
                         this.turno_extra = true;
-                        System.out.println("\nATAQUE! "+ atacar.getNome() +"\n");
                         System.out.println("FRAQUEZA! Inimigo atordoado!");
                         System.out.println("\n[TURNO EXTRA] " + this.nome + " joga novamente!\n");
                     }
@@ -130,13 +126,16 @@ public abstract class Jogador{
 
             // Ataques elementais
             case 2:
+                atacar = this.ataques.get(id);
                 if (getPE() >= atacar.getGasta_PE()) {
                     if(!atacar.getElemento().equals("Físico")){
+
                         if(oponente.Esquivar(this)){
                             this.setPE(this.PE - atacar.getGasta_PE());
                             System.out.println(oponente.nome + " Esquiva!");
                             return;
                         }
+                        
                         if(oponente.defender == true){
                             int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                             oponente.receberDano(dano_reduzido,this);
@@ -152,27 +151,30 @@ public abstract class Jogador{
                         }
 
                         // Se o golpe é igual a fraqueza do adversário, terá turno extra
-                        if(atacar.getElemento().equals(oponente.fraqueza)){
+                        if(atacar.getElemento().equals(oponente.fraqueza) && oponente.getHP() > 0){
                             this.turno_extra = true;
-                            System.out.println("\nATAQUE! "+ atacar.getNome() +"\n");
                             System.out.println("FRAQUEZA! Inimigo atordoado!");
+                            System.out.println("\n[TURNO EXTRA] " + this.nome + " joga novamente!\n");
                         }
                     }
                 }else{
                     System.out.println("Quantidade de PE insuficiente!");
+                    this.turno_extra = true;
                     break;
                 }
                 break;
 
             // Ataques físicos especiais
             case 3:
-                if(getHP() >= atacar.getGasta_HP()){
-                    if(oponente.Esquivar(this)){
-                            this.setHP(this.HP - atacar.getGasta_HP());
-                            System.out.println(oponente.nome + " Esquiva!");
-                            return;
-                    }
+                atacar = this.ataques.get(id);
+                if(getHP() > atacar.getGasta_HP()){
+
                     if(atacar.getElemento().equals("Físico")){
+                        if(oponente.Esquivar(this)){
+                                this.setHP(this.HP - atacar.getGasta_HP());
+                                System.out.println(oponente.nome + " Esquiva!");
+                                return;
+                        }
                         if(oponente.defender == true){
                             int dano_reduzido = (int) (atacar.getDano() - (0.3*atacar.getDano()));
                             oponente.receberDano(dano_reduzido,this);
@@ -187,11 +189,17 @@ public abstract class Jogador{
                             System.out.println(oponente.nome+" perdeu "+ atacar.getDano() +"HP");
                         }
                         // Se o golpe é igual a fraqueza do adversário, terá turno extra
-                        if(atacar.getElemento().equals(oponente.fraqueza)){
+                        if(atacar.getElemento().equals(oponente.fraqueza) && oponente.getHP() > 0){
                             this.turno_extra = true;
                             System.out.println("FRAQUEZA! Inimigo atordoado!");
+                            System.out.println("\n[TURNO EXTRA] " + this.nome + " joga novamente!\n");
                         }
                     }
+
+                }else{
+                    System.out.println("Quantidade de HP insuficiente!");
+                    this.turno_extra = true;
+                    break;
                 }   
                 break;
 
@@ -213,6 +221,13 @@ public abstract class Jogador{
                 setPE(this.PE + usado.getRecuperar_pe());
                 usado.reduzirQtd();
                 
+                System.out.println("\n" + this.nome + " usou " + usado.getNome() + "!");
+                if (usado.getRecuperar_hp() > 0) {
+                    System.out.println("Recuperou +" + usado.getRecuperar_hp() + "HP!\n(HP atual: " + this.HP + ")");
+                }
+                if (usado.getRecuperar_pe() > 0) {
+                    System.out.println("Recuperou +" + usado.getRecuperar_pe() + "PE!\n(PE atual: " + this.PE + ")");
+                }
 
                 if(usado.getQuantidade() <= 0){
                     this.inventario.remove(id);
