@@ -79,10 +79,8 @@ public class Turnos implements Jogo {
                             break;
                         case 0:
                             musicaMenu.parar();
-                            if (jogadores == null) {
-                                throw new IllegalArgumentException("Saindo do jogo");
-                            }
-                            return null;
+                            System.out.println("\nSaindo do jogo...");
+                            System.exit(0); // Saindo do programa
                         default:
                             System.out.println("Nenhum personagem foi escolhido! Tente novamente!");
                             break;
@@ -181,7 +179,7 @@ public class Turnos implements Jogo {
                         for (int i = 0; i < jogadorAtual.ataques.size(); i++) {
                             if(!jogadorAtual.ataques.get(i).getElemento().equals("Físico")){
                                 String nome = jogadorAtual.ataques.get(i).getNome();
-                                System.out.println(i + " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_PE() +"PE)");
+                                System.out.println(i + " - " + nome + " " + jogadorAtual.ataques.get(i).getDano() + " de dano (Gasta "+ jogadorAtual.ataques.get(i).getGasta_PE() +"PE)");
                             }
                         }
                         System.out.println("0 - Voltar");
@@ -199,7 +197,7 @@ public class Turnos implements Jogo {
                         for (int i = 1; i < jogadorAtual.ataques.size(); i++) {
                             if(jogadorAtual.ataques.get(i).getElemento().equals("Físico")){
                                 String nome = jogadorAtual.ataques.get(i).getNome();
-                                System.out.println(i+ " - " + nome + " (Gasta "+ jogadorAtual.ataques.get(i).getGasta_HP() +"HP)");
+                                System.out.println(i+ " - " + nome + " " + jogadorAtual.ataques.get(i).getDano() + " de dano (Gasta "+ jogadorAtual.ataques.get(i).getGasta_HP() +"HP)");
                             }
                         }
                         System.out.println("0 - Voltar");
@@ -245,7 +243,7 @@ public class Turnos implements Jogo {
                 jogadorAtual.turno_extra = true;
             }
 
-        } while (jogadorAtual.turno_extra && oponente.getHP() > 0);
+        } while (jogadorAtual.turno_extra && oponente.getHP() > 0 && jogadorAtual.getHP() > 0);
     }
 
     @Override

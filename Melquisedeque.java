@@ -24,36 +24,41 @@ final class Melquisedeque extends Jogador{
     public void mudanca(){
         this.escudo = true;
         this.defender = false;
-        System.out.println("Égide de Salém Ativada! \n (50% a menos de dano e 30% refletem no inimigo)");
+        System.out.println("Égide de Salém Ativada! \n(50% a menos de dano e 30% refletem no inimigo)");
     }
 
     @Override 
     public void defesa() {
         mudanca();
     }
+
     @Override 
     public void receberDano(int dano, Jogador oponente){
         if (escudo == true) {
-            this.HP -= (int) (dano* 0.5); // defender 50% do ataque
-            oponente.HP -= (int) (dano * 0.3); // refletir 30%
-
-            System.out.println("Pasiva 'Égide de Salém' ativada! Defende 50% do ataque e reflete 30%");
+            int dano_sofrido = (int) (dano * 0.5); // defender 50% do ataque
+            int reflexao = (int) (dano * 0.3); // refletir 30%
+            setHP(this.getHP() - dano_sofrido); 
+            oponente.setHP(oponente.HP - reflexao); 
+            System.out.println("\nPassiva 'Égide de Salém' ativada!\nDefende 50% do ataque (sofreu "+ dano_sofrido +" de dano) e reflete 30% (refletiu "+ reflexao +" de dano)");
             this.escudo = false;
         }else{
             super.receberDano(dano,oponente);
         }
-                
     }
 
     @Override 
     public void aplicarEstrategia(Jogador oponente,int valor, int id) {
-        turno_extra = false; // Não vai ter turno extra!
-        super.aplicarEstrategia(oponente, valor, id);
+        int pe_antigo = getPE();
+        int hp_antigo = getHP();
 
+        super.aplicarEstrategia(oponente, valor, id);
+        turno_extra = false; // Não vai ter turno extra!
+        
         // Quando a persona ativa se Defende, ativa a passiva "Égide de Salém", 
-        if(valor >= 1 && valor <= 3){
+        if(valor >= 1 && valor <= 3 || pe_antigo < this.getPE() || hp_antigo < this.getHP()){
             this.PE += 5; 
             // Recupera PE a cada ataque
+            System.out.println(this.nome + " +5PE");
         }
     }
 }

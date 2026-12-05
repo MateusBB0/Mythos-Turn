@@ -4,7 +4,9 @@ public class Main {
     public static void main(String[] args) {
         Turnos jogo = new Turnos();
         ArrayList<Jogador> jogadores = jogo.iniciarJogo();
-
+        if (jogadores == null) {
+            return;
+        }
         jogo.musicaMenu.parar();
         MusicPlayer musica = new MusicPlayer();
         musica.tocar("sounds/batalha.wav");
@@ -40,10 +42,10 @@ public class Main {
 
             jogo.jogarTurno(jogadorAtual, oponente);
 
-            if (jogadorAtual.turno_extra && oponente.getHP() > 0) {
-                System.out.println("\n[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!\n");
-                jogo.jogarTurno(jogadorAtual, oponente);
-            }
+            // if (jogadorAtual.turno_extra && oponente.getHP() > 0) {
+            //     System.out.println("\n[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!\n");
+            //     jogo.jogarTurno(jogadorAtual, oponente);
+            // }
 
             turno++;
         }

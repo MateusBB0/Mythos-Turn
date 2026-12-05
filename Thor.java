@@ -26,29 +26,37 @@ final class Thor extends Jogador{
     }
 
     @Override 
-    public void aplicarEstrategia(Jogador oponente,int valor, int id) {
-        super.aplicarEstrategia(oponente, valor, id); 
-        
-        // Se ele atacar 2 vezes o oponente com sua fraqueza, o próximo ataque aumenta em 30%
-        if(valor >= 1 && valor <= 3){
+    public void aplicarEstrategia(Jogador oponente, int valor, int id) {
+        Habilidade atacar = null;
+        int reiniciar_dano = 0;
+        boolean sobrecarga_usada = false;
 
-            Habilidade atacar = this.ataques.get(id);
-            if (atacar.getElemento().equals("Trovão")) {
-                contador++;
-                if(contador == 2){ 
-                    mudanca();
-                    contador = 0;
-                }
-                for(Habilidade ataq : this.ataques){
-                    if(sobrecarga == true){
-                        if (ataq.getElemento().equals("Trovão")) {
-                            ataq.dano = (int) (ataq.dano * 1.3);
-                            System.out.println("Sobrecarga! O dano de "+ ataq.getNome() +" aumentou em 30%!");
-                            oponente.receberDano(ataq.dano);
-                            sobrecarga = false;
-                        }
-                    }
-                }
+        // Antes de atacar: se a sobrecarga já estava pronta, vai buffa o golpe escolhido
+        if (valor == 2 && id >= 0 && id < this.ataques.size()) {
+            atacar = this.ataques.get(id);
+            if (this.sobrecarga && atacar.getElemento().equals("Trovão") && this.PE >= atacar.getGasta_PE()) {
+                reiniciar_dano = atacar.getDano();
+                atacar.dano = (int) (atacar.dano * 1.3);
+                sobrecarga_usada = true;
+                this.sobrecarga = false;
+                System.out.println("Sobrecarga! O dano de " + atacar.getNome() + " aumentou em 30%!");
+            }
+        }
+
+        int hp_oponente_antes = oponente.getHP();
+        super.aplicarEstrategia(oponente, valor, id); // Executa o golpe com o dano buffado ou não
+
+        // Restaura o dano do mesmo ataque que foi buffado
+        if (sobrecarga_usada) {
+            atacar.dano = reiniciar_dano;
+        }
+
+        // DEPOIS de atacar: só conta carga se era Trovão e o inimigo realmente tomou dano
+        if (atacar != null && atacar.getElemento().equals("Trovão") && oponente.getHP() < hp_oponente_antes) {
+            contador++;
+            if (contador == 2) {
+                mudanca(); // Prepara a sobrecarga para o PRÓXIMO ataque
+                contador = 0; // zera o contador
             }
         }
     }
