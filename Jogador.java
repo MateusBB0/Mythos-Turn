@@ -8,6 +8,7 @@ public abstract class Jogador{
     protected int agilidade;
     protected String fraqueza;
     protected boolean defender = false; //defesa desativada
+    protected boolean atordoado = false; // checar o atordoamento
 
     Random random = new Random();
 
@@ -99,6 +100,7 @@ public abstract class Jogador{
 
                     if(oponente.Esquivar(this) == true){
                         System.out.println(oponente.nome + " Esquiva!");
+                        oponente.atordoado = false;
                         return;
                     } 
 
@@ -120,6 +122,7 @@ public abstract class Jogador{
                         this.turno_extra = true;
                         System.out.println("FRAQUEZA! Inimigo atordoado!");
                         System.out.println("\n[TURNO EXTRA] " + this.nome + " joga novamente!\n");
+                        oponente.atordoado = true;
                     }
                 }
                 break;
@@ -133,6 +136,7 @@ public abstract class Jogador{
                         if(oponente.Esquivar(this)){
                             this.setPE(this.PE - atacar.getGasta_PE());
                             System.out.println(oponente.nome + " Esquiva!");
+                            oponente.atordoado = false;
                             return;
                         }
                         
@@ -155,6 +159,7 @@ public abstract class Jogador{
                             this.turno_extra = true;
                             System.out.println("FRAQUEZA! Inimigo atordoado!");
                             System.out.println("\n[TURNO EXTRA] " + this.nome + " joga novamente!\n");
+                            oponente.atordoado = true;
                         }
                     }
                 }else{
@@ -173,6 +178,7 @@ public abstract class Jogador{
                         if(oponente.Esquivar(this)){
                                 this.setHP(this.HP - atacar.getGasta_HP());
                                 System.out.println(oponente.nome + " Esquiva!");
+                                oponente.atordoado = false;
                                 return;
                         }
                         if(oponente.defender == true){
@@ -262,6 +268,10 @@ public abstract class Jogador{
 
     // Esquivar(%) = Chance Base(10%) + (agilidade defensor)
     public boolean Esquivar(Jogador oponente){
+        if (this.atordoado) {
+            System.out.println("\n"+this.nome + " está atordoado e não consegue esquivar!");
+            return false;
+        }
         int agilidade_defensor = getAgilidade();
         int chance_de_esquivar = 10 + agilidade_defensor;
         if(chance_de_esquivar < 10){

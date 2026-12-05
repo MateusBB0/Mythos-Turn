@@ -262,6 +262,7 @@ public class Turnos implements Jogo {
             }
 
         } while (jogadorAtual.turno_extra && oponente.getHP() > 0 && jogadorAtual.getHP() > 0);
+        oponente.atordoado = false;
     }
 
     @Override

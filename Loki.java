@@ -23,15 +23,19 @@ final class Loki extends Jogador{
     // Muda a regra de esquiva
     @Override 
     public void mudanca(){
-        System.out.println("Passo Trapaceiro Ativada! \n (Aumenta a probabilidade de esquivar e, quando desvia, drena 15HP do inimigo)");
-        // caracteristicas();
+        System.out.println("Passo Trapaceiro Ativada!\n(Aumenta a probabilidade de esquivar e, quando desvia, drena 15HP do inimigo)");
     }
 
     @Override
     // Mudança em esquivar: Loki terá um bônus de 15%!
     public boolean Esquivar(Jogador oponente) {
+
+        if (this.atordoado) {
+            System.out.println("\n"+this.nome + " está atordoado e não consegue esquivar!");
+            return false;
+        }
+
         int agilidade_defensor = getAgilidade();
-        // 10 + 25 + 15 = 50
         int chance_de_esquivar = 10 + agilidade_defensor + 15;
         if(chance_de_esquivar < 10){
             chance_de_esquivar = 10;
