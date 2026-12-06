@@ -86,9 +86,6 @@ public abstract class Jogador{
 
     public void aplicarEstrategia(Jogador oponente,int valor, int id){
         this.turno_extra = false;
-
-        
-
         switch (valor) {
             
             case 0:

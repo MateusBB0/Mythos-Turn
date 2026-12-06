@@ -55,7 +55,6 @@ final class Melquisedeque extends Jogador{
         if (valor != 4) {
             this.escudo = false;
         }
-        // int pe_antigo = getPE();
         int hp_antigo_op = oponente.getHP();
 
         super.aplicarEstrategia(oponente, valor, id);
