@@ -41,11 +41,6 @@ public class Main {
 
             jogo.jogarTurno(jogadorAtual, oponente);
 
-            // if (jogadorAtual.turno_extra && oponente.getHP() > 0) {
-            //     System.out.println("\n[TURNO EXTRA] " + jogadorAtual.nome + " joga novamente!\n");
-            //     jogo.jogarTurno(jogadorAtual, oponente);
-            // }
-
             turno++;
         }
 
